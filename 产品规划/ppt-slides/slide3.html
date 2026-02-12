@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F5F7FA; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C4E80; padding: 20pt 40pt; margin: 0;
+}
+.header-title {
+  color: #FFFFFF; font-size: 24pt; font-weight: bold; margin: 0;
+}
+.content {
+  display: flex; flex: 1; padding: 25pt 30pt; gap: 20pt;
+}
+.card {
+  flex: 1; background: #FFFFFF; border-radius: 8pt; padding: 20pt;
+  border-top: 4pt solid #2E86AB; display: flex; flex-direction: column;
+}
+.card.orange { border-top-color: #F18F01; }
+.card.green { border-top-color: #38A169; }
+.icon-area {
+  width: 40pt; height: 40pt; background: #E8F4FD; border-radius: 8pt;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 12pt;
+}
+.icon-area.orange { background: #FEF3E2; }
+.icon-area.green { background: #E6F6EC; }
+.icon-text {
+  font-size: 20pt; margin: 0;
+}
+.card-title {
+  color: #1C4E80; font-size: 14pt; font-weight: bold; margin: 0 0 10pt 0;
+}
+.card-title.orange { color: #C05621; }
+.card-title.green { color: #276749; }
+.card-content {
+  flex: 1;
+}
+.content-label {
+  color: #718096; font-size: 10pt; margin: 0 0 6pt 0;
+}
+.content-text {
+  color: #2D3748; font-size: 10pt; line-height: 1.5; margin: 0 0 10pt 0;
+}
+.value-box {
+  background: #F7FAFC; border-radius: 4pt; padding: 10pt; margin-top: auto;
+}
+.value-label {
+  color: #718096; font-size: 9pt; margin: 0 0 4pt 0;
+}
+.value-text {
+  color: #2E86AB; font-size: 11pt; font-weight: bold; margin: 0;
+}
+.value-text.orange { color: #C05621; }
+.value-text.green { color: #276749; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 class="header-title">2026年产品升级方向</h1>
+</div>
+<div class="content">
+  <div class="card">
+    <div class="icon-area">
+      <p class="icon-text">🤖</p>
+    </div>
+    <p class="card-title">AI 陪练优化升级</p>
+    <div class="card-content">
+      <p class="content-label">核心内容</p>
+      <p class="content-text">1. Sparring 2.0：搭建效率、效果、评分与激励全方位升级</p>
+      <p class="content-text">2. 新增模式：上线"读背练"与"演讲陪练"</p>
+    </div>
+    <div class="value-box">
+      <p class="value-label">对应价值</p>
+      <p class="value-text">实战演练更真实，搭建更轻松</p>
+    </div>
+  </div>
+  <div class="card orange">
+    <div class="icon-area orange">
+      <p class="icon-text">🧩</p>
+    </div>
+    <p class="card-title orange">AI 产品矩阵</p>
+    <div class="card-content">
+      <p class="content-label">核心内容</p>
+      <p class="content-text">1. AI萃取：金牌话术自动沉淀</p>
+      <p class="content-text">2. 能力诊断：基于实战数据能力建模</p>
+      <p class="content-text">3. 智能教练：个性化推荐与计划生成</p>
+    </div>
+    <div class="value-box">
+      <p class="value-label">对应价值</p>
+      <p class="value-text orange">形成"萃取-诊断-推荐"的闭环</p>
+    </div>
+  </div>
+  <div class="card green">
+    <div class="icon-area green">
+      <p class="icon-text">⚙️</p>
+    </div>
+    <p class="card-title green">基础功能迭代</p>
+    <div class="card-content">
+      <p class="content-label">核心内容</p>
+      <p class="content-text">1. 智能底座：AI阅卷、AI数据分析</p>
+      <p class="content-text">2. 趣味性增强：游戏化勋章与排行榜</p>
+      <p class="content-text">3. 体验补短：标签体系、富文本考试</p>
+    </div>
+    <div class="value-box">
+      <p class="value-label">对应价值</p>
+      <p class="value-text green">提升学员参与感，赋能管理提效</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

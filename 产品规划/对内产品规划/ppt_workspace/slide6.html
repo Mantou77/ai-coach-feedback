@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #ffffff; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C2833;
+  padding: 12pt 30pt;
+}
+.header h1 {
+  color: #ffffff;
+  font-size: 20pt;
+  margin: 0;
+  font-weight: bold;
+}
+.content {
+  flex: 1;
+  display: flex;
+  padding: 15pt 20pt;
+  gap: 12pt;
+}
+.quarter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.quarter-header {
+  padding: 10pt;
+  border-radius: 8pt 8pt 0 0;
+  text-align: center;
+}
+.q1 .quarter-header { background: #3498DB; }
+.q2 .quarter-header { background: #27AE60; }
+.q3 .quarter-header { background: #E67E22; }
+.q4 .quarter-header { background: #9B59B6; }
+.quarter-header h2 {
+  color: #ffffff;
+  font-size: 13pt;
+  margin: 0 0 3pt 0;
+  font-weight: bold;
+}
+.quarter-header p {
+  color: rgba(255,255,255,0.9);
+  font-size: 9pt;
+  margin: 0;
+}
+.quarter-body {
+  flex: 1;
+  background: #F8F9FA;
+  border-radius: 0 0 8pt 8pt;
+  padding: 10pt;
+}
+.task-item {
+  background: #ffffff;
+  border-radius: 4pt;
+  padding: 6pt 8pt;
+  margin-bottom: 6pt;
+  border-left: 3pt solid #DEE2E6;
+  display: flex;
+  align-items: flex-start;
+}
+.q1 .task-item.highlight { border-left-color: #3498DB; background: #EBF5FB; }
+.q2 .task-item.highlight { border-left-color: #27AE60; background: #E8F8F5; }
+.q3 .task-item.highlight { border-left-color: #E67E22; background: #FDF2E9; }
+.q4 .task-item.highlight { border-left-color: #9B59B6; background: #F5EEF8; }
+.task-num {
+  background: #DEE2E6;
+  color: #5D6D7E;
+  font-size: 8pt;
+  font-weight: bold;
+  width: 14pt;
+  height: 14pt;
+  border-radius: 7pt;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 6pt;
+  flex-shrink: 0;
+}
+.task-item.highlight .task-num {
+  background: #1C2833;
+  color: #ffffff;
+}
+.task-item p {
+  color: #5D6D7E;
+  font-size: 9pt;
+  margin: 0;
+  line-height: 1.3;
+}
+.task-item.highlight p {
+  color: #1C2833;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>2026年度产品迭代路线图</h1>
+</div>
+
+<div class="content">
+  <div class="quarter q1">
+    <div class="quarter-header">
+      <h2>Q1</h2>
+      <p>基础先行，AI初探</p>
+    </div>
+    <div class="quarter-body">
+      <div class="task-item highlight"><div class="task-num"><p>1</p></div><p>读背练模式上线</p></div>
+      <div class="task-item"><div class="task-num"><p>2</p></div><p>陪练效果优化升级</p></div>
+      <div class="task-item"><div class="task-num"><p>3</p></div><p>能力诊断 MVP 版</p></div>
+      <div class="task-item highlight"><div class="task-num"><p>4</p></div><p>智能推荐 MVP 版</p></div>
+      <div class="task-item"><div class="task-num"><p>5</p></div><p>标签体系基础版上线</p></div>
+      <div class="task-item"><div class="task-num"><p>6</p></div><p>考试功能富文本优化</p></div>
+      <div class="task-item"><div class="task-num"><p>7</p></div><p>陪练双向反馈渠道</p></div>
+    </div>
+  </div>
+
+  <div class="quarter q2">
+    <div class="quarter-header">
+      <h2>Q2</h2>
+      <p>能力驱动，资产沉淀</p>
+    </div>
+    <div class="quarter-body">
+      <div class="task-item highlight"><div class="task-num"><p>1</p></div><p>能力诊断迭代</p></div>
+      <div class="task-item highlight"><div class="task-num"><p>2</p></div><p>智能推荐迭代</p></div>
+      <div class="task-item"><div class="task-num"><p>3</p></div><p>优秀话术萃取(陪练版)</p></div>
+      <div class="task-item"><div class="task-num"><p>4</p></div><p>RAG双引擎助手升级</p></div>
+      <div class="task-item"><div class="task-num"><p>5</p></div><p>多维度结训数据分析</p></div>
+      <div class="task-item"><div class="task-num"><p>6</p></div><p>标签体系完整版</p></div>
+      <div class="task-item"><div class="task-num"><p>7</p></div><p>全域搜索效率优化</p></div>
+    </div>
+  </div>
+
+  <div class="quarter q3">
+    <div class="quarter-header">
+      <h2>Q3</h2>
+      <p>场景破局，管理提效</p>
+    </div>
+    <div class="quarter-body">
+      <div class="task-item"><div class="task-num"><p>1</p></div><p>演讲陪练上线</p></div>
+      <div class="task-item"><div class="task-num"><p>2</p></div><p>AI 主观题阅卷</p></div>
+      <div class="task-item"><div class="task-num"><p>3</p></div><p>AI 合规质检上线</p></div>
+      <div class="task-item"><div class="task-num"><p>4</p></div><p>优秀话术萃取(录音版)</p></div>
+      <div class="task-item highlight"><div class="task-num"><p>5</p></div><p>趣味性/游戏化增强</p></div>
+      <div class="task-item"><div class="task-num"><p>6</p></div><p>多维度排行榜上线</p></div>
+      <div class="task-item"><div class="task-num"><p>7</p></div><p>调研问卷体验优化</p></div>
+    </div>
+  </div>
+
+  <div class="quarter q4">
+    <div class="quarter-header">
+      <h2>Q4</h2>
+      <p>个性赋能，全域盘点</p>
+    </div>
+    <div class="quarter-body">
+      <div class="task-item"><div class="task-num"><p>1</p></div><p>AI 教练对话(计划侧)</p></div>
+      <div class="task-item"><div class="task-num"><p>2</p></div><p>全平台年度数据盘点</p></div>
+      <div class="task-item"><div class="task-num"><p>3</p></div><p>报表定制化配置优化</p></div>
+      <div class="task-item"><div class="task-num"><p>4</p></div><p>运营报告 AI 数据集成</p></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

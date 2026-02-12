@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #ffffff; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C2833;
+  padding: 15pt 30pt;
+}
+.header h1 {
+  color: #ffffff;
+  font-size: 22pt;
+  margin: 0;
+  font-weight: bold;
+}
+.header-sub {
+  color: #AEB6BF;
+  font-size: 11pt;
+  margin: 4pt 0 0 0;
+}
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25pt 40pt;
+}
+.flow-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15pt;
+}
+.flow-item {
+  width: 130pt;
+  text-align: center;
+}
+.flow-circle {
+  width: 90pt;
+  height: 90pt;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 10pt auto;
+  border: 3pt solid transparent;
+}
+.flow-item:nth-child(1) .flow-circle {
+  background: #EBF5FB;
+  border-color: #3498DB;
+}
+.flow-item:nth-child(3) .flow-circle {
+  background: #E8F8F5;
+  border-color: #27AE60;
+}
+.flow-item:nth-child(5) .flow-circle {
+  background: #FDF2E9;
+  border-color: #E67E22;
+}
+.flow-item:nth-child(7) .flow-circle {
+  background: #F5EEF8;
+  border-color: #9B59B6;
+}
+.flow-circle h3 {
+  color: #1C2833;
+  font-size: 14pt;
+  margin: 0;
+  font-weight: bold;
+}
+.flow-circle p {
+  color: #7F8C8D;
+  font-size: 9pt;
+  margin: 4pt 0 0 0;
+}
+.flow-desc {
+  background: #F8F9FA;
+  border-radius: 6pt;
+  padding: 10pt;
+}
+.flow-desc p {
+  color: #5D6D7E;
+  font-size: 9pt;
+  line-height: 1.4;
+  margin: 0;
+}
+.arrow {
+  width: 25pt;
+  height: 25pt;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.arrow p {
+  color: #BDC3C7;
+  font-size: 20pt;
+  margin: 0;
+  font-weight: bold;
+}
+.bottom-note {
+  margin-top: 20pt;
+  background: #1C2833;
+  padding: 10pt 25pt;
+  border-radius: 20pt;
+}
+.bottom-note p {
+  color: #ffffff;
+  font-size: 11pt;
+  margin: 0;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AI 产品矩阵</h1>
+  <p class="header-sub">智能化赋能全链路，形成"萃取-诊断-推荐-训练"闭环</p>
+</div>
+
+<div class="content">
+  <div class="flow-container">
+    <div class="flow-item">
+      <div class="flow-circle">
+        <h3>AI 萃取</h3>
+        <p>知识沉淀</p>
+      </div>
+      <div class="flow-desc">
+        <p>自动从录音/陪练中沉淀"金牌话术"，形成企业知识资产</p>
+      </div>
+    </div>
+    
+    <div class="arrow"><p>→</p></div>
+    
+    <div class="flow-item">
+      <div class="flow-circle">
+        <h3>能力诊断</h3>
+        <p>精准画像</p>
+      </div>
+      <div class="flow-desc">
+        <p>基于陪练/考试多维数据，精准识别能力缺陷与成长空间</p>
+      </div>
+    </div>
+    
+    <div class="arrow"><p>→</p></div>
+    
+    <div class="flow-item">
+      <div class="flow-circle">
+        <h3>智能推荐</h3>
+        <p>精准匹配</p>
+      </div>
+      <div class="flow-desc">
+        <p>基于能力缺陷推送学习资源，一键生成个性化学习计划</p>
+      </div>
+    </div>
+    
+    <div class="arrow"><p>→</p></div>
+    
+    <div class="flow-item">
+      <div class="flow-circle">
+        <h3>AI 助手</h3>
+        <p>随问随答</p>
+      </div>
+      <div class="flow-desc">
+        <p>RAG 双引擎升级，实现全量课程知识"随问随答"</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bottom-note">
+    <p>数据驱动 · 智能闭环 · 持续进化</p>
+  </div>
+</div>
+</body>
+</html>

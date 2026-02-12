@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F5F7FA; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C4E80; padding: 20pt 40pt; margin: 0;
+}
+.header-title {
+  color: #FFFFFF; font-size: 24pt; font-weight: bold; margin: 0;
+}
+.content {
+  display: flex; flex: 1; padding: 30pt 40pt; gap: 40pt;
+}
+.column {
+  flex: 1; display: flex; flex-direction: column;
+}
+.section-title {
+  color: #1C4E80; font-size: 14pt; font-weight: bold; margin: 0 0 12pt 0;
+}
+.card {
+  background: #FFFFFF; border-radius: 8pt; padding: 20pt;
+  border-left: 4pt solid #2E86AB; flex: 1;
+}
+.card-title {
+  color: #2D3748; font-size: 13pt; font-weight: bold; margin: 0 0 10pt 0;
+}
+.card-text {
+  color: #4A5568; font-size: 11pt; line-height: 1.6; margin: 0;
+}
+.card.highlight {
+  border-left-color: #F18F01;
+}
+.arrow {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 10pt;
+}
+.arrow-text {
+  color: #F18F01; font-size: 36pt; margin: 0;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 class="header-title">背景与年度主题</h1>
+</div>
+<div class="content">
+  <div class="column">
+    <p class="section-title">现状痛点</p>
+    <div class="card">
+      <p class="card-title">传统培训交付模式</p>
+      <p class="card-text">侧重"看课、考试"，培训与业务实战脱节，学员学完难以应用，培训效果难以量化评估。</p>
+    </div>
+  </div>
+  <div class="arrow">
+    <p class="arrow-text">→</p>
+  </div>
+  <div class="column">
+    <p class="section-title">目标愿景</p>
+    <div class="card highlight">
+      <p class="card-title">训战结合新模式</p>
+      <p class="card-text">让培训在实战中发生，让 AI 成为学员的随身教练，实现从"学完"到"做到"的闭环。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

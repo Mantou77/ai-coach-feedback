@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F5F7FA; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C4E80; padding: 16pt 40pt; margin: 0;
+}
+.header-title {
+  color: #FFFFFF; font-size: 22pt; font-weight: bold; margin: 0;
+}
+.header-sub {
+  color: #A8D0E6; font-size: 12pt; margin: 4pt 0 0 0;
+}
+.content {
+  display: flex; flex: 1; padding: 16pt 25pt; gap: 20pt;
+}
+.left-section {
+  flex: 1.2; display: flex; flex-direction: column; gap: 10pt;
+}
+.right-section {
+  flex: 0.8; display: flex; flex-direction: column; gap: 10pt;
+}
+.section-label {
+  color: #1C4E80; font-size: 11pt; font-weight: bold; margin: 0 0 6pt 0;
+}
+.quad-grid {
+  display: flex; flex-wrap: wrap; gap: 8pt; flex: 1;
+}
+.quad-item {
+  width: calc(50% - 4pt); background: #FFFFFF; border-radius: 6pt;
+  padding: 10pt; border-left: 3pt solid #2E86AB;
+  display: flex; flex-direction: column;
+}
+.quad-item.orange { border-left-color: #F18F01; }
+.quad-item.green { border-left-color: #38A169; }
+.quad-item.purple { border-left-color: #805AD5; }
+.quad-title {
+  color: #1C4E80; font-size: 10pt; font-weight: bold; margin: 0 0 6pt 0;
+}
+.quad-list {
+  margin: 0; padding-left: 12pt; color: #4A5568; font-size: 9pt; line-height: 1.4;
+}
+.new-mode-card {
+  background: #FFFFFF; border-radius: 6pt; padding: 12pt;
+  border-top: 3pt solid #F18F01; flex: 1;
+}
+.mode-title {
+  color: #C05621; font-size: 11pt; font-weight: bold; margin: 0 0 8pt 0;
+}
+.mode-item {
+  background: #FEF3E2; border-radius: 4pt; padding: 8pt; margin-bottom: 8pt;
+}
+.mode-item:last-child { margin-bottom: 0; }
+.mode-name {
+  color: #C05621; font-size: 10pt; font-weight: bold; margin: 0 0 4pt 0;
+}
+.mode-desc {
+  color: #4A5568; font-size: 9pt; margin: 0; line-height: 1.4;
+}
+.priority-tag {
+  display: inline-block; background: #E53E3E; color: #FFFFFF;
+  font-size: 8pt; padding: 2pt 6pt; border-radius: 3pt; margin-left: 6pt;
+}
+.priority-tag.p1 { background: #DD6B20; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 class="header-title">AI 陪练全面升级</h1>
+  <p class="header-sub">Sparring 2.0 深度进化 + 新模式拓展</p>
+</div>
+<div class="content">
+  <div class="left-section">
+    <p class="section-label">Sparring 2.0 四维升级</p>
+    <div class="quad-grid">
+      <div class="quad-item">
+        <p class="quad-title">场景搭建效率提升</p>
+        <ul class="quad-list">
+          <li>模版化一键复用</li>
+          <li>AI辅助生成变量</li>
+        </ul>
+      </div>
+      <div class="quad-item orange">
+        <p class="quad-title">陪练效果全面升级</p>
+        <ul class="quad-list">
+          <li>对话反应更拟真</li>
+          <li>性格画像差异化</li>
+        </ul>
+      </div>
+      <div class="quad-item green">
+        <p class="quad-title">评分与推荐更精准</p>
+        <ul class="quad-list">
+          <li>纠错词库优化</li>
+          <li>优先引用企业话术库</li>
+        </ul>
+      </div>
+      <div class="quad-item purple">
+        <p class="quad-title">激励与反馈闭环</p>
+        <ul class="quad-list">
+          <li>深度打通勋章体系</li>
+          <li>双向反馈渠道</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="right-section">
+    <p class="section-label">新增模式拓展</p>
+    <div class="new-mode-card">
+      <p class="mode-title">场景覆盖更全面</p>
+      <div class="mode-item">
+        <p class="mode-name">读背练模式 <span class="priority-tag">P0</span></p>
+        <p class="mode-desc">针对基础知识记忆，实现"提炼-读背-检测"一体化闭环训练。</p>
+      </div>
+      <div class="mode-item">
+        <p class="mode-name">演讲/产品介绍陪练 <span class="priority-tag p1">P1</span></p>
+        <p class="mode-desc">针对长文汇报场景，AI辅助生成考点与评估报告。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

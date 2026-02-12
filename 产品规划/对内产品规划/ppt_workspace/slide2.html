@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #ffffff; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C2833;
+  padding: 18pt 30pt;
+}
+.header h1 {
+  color: #ffffff;
+  font-size: 24pt;
+  margin: 0;
+  font-weight: bold;
+}
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 30pt 30pt;
+  gap: 20pt;
+}
+.card {
+  flex: 1;
+  background: #F8F9FA;
+  border-radius: 12pt;
+  padding: 20pt;
+  border-top: 5pt solid #3498DB;
+  display: flex;
+  flex-direction: column;
+}
+.card:nth-child(2) {
+  border-top-color: #27AE60;
+}
+.card:nth-child(3) {
+  border-top-color: #E67E22;
+}
+.card-number {
+  background: #1C2833;
+  color: #ffffff;
+  width: 28pt;
+  height: 28pt;
+  border-radius: 14pt;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12pt;
+}
+.card-number p {
+  font-size: 14pt;
+  font-weight: bold;
+  margin: 0;
+}
+.card h2 {
+  color: #1C2833;
+  font-size: 16pt;
+  margin: 0 0 10pt 0;
+  font-weight: bold;
+}
+.card-desc {
+  margin: 0;
+}
+.card-desc p {
+  color: #5D6D7E;
+  font-size: 11pt;
+  line-height: 1.6;
+  margin: 0;
+}
+.keywords {
+  margin-top: auto;
+  padding-top: 12pt;
+  border-top: 1pt solid #DEE2E6;
+}
+.keywords p {
+  color: #3498DB;
+  font-size: 10pt;
+  margin: 0;
+  font-weight: bold;
+}
+.card:nth-child(2) .keywords p {
+  color: #27AE60;
+}
+.card:nth-child(3) .keywords p {
+  color: #E67E22;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>产品升级三大方向 · Roadmap 总览</h1>
+</div>
+
+<div class="content">
+  <div class="card">
+    <div class="card-number"><p>1</p></div>
+    <h2>AI 陪练优化升级</h2>
+    <div class="card-desc">
+      <p>实战演练更真实，场景搭建更轻松。通过 Sparring 2.0 升级和新模式拓展，全面提升陪练效果与效率。</p>
+    </div>
+    <div class="keywords">
+      <p>Sparring 2.0 · 读背练 · 演讲陪练</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-number"><p>2</p></div>
+    <h2>AI 产品矩阵</h2>
+    <div class="card-desc">
+      <p>形成"萃取-诊断-推荐"的智能化闭环。AI 深入业务全流程，沉淀企业知识资产。</p>
+    </div>
+    <div class="keywords">
+      <p>AI萃取 · 能力诊断 · 智能推荐 · AI助手</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-number"><p>3</p></div>
+    <h2>基础功能迭代</h2>
+    <div class="card-desc">
+      <p>提升学员参与感，赋能管理提效。稳固平台底座，优化用户体验。</p>
+    </div>
+    <div class="keywords">
+      <p>游戏化 · AI阅卷 · 标签体系 · 报表优化</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

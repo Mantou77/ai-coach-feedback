@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F5F7FA; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C4E80; padding: 16pt 40pt; margin: 0;
+}
+.header-title {
+  color: #FFFFFF; font-size: 22pt; font-weight: bold; margin: 0;
+}
+.header-sub {
+  color: #A8D0E6; font-size: 12pt; margin: 4pt 0 0 0;
+}
+.content {
+  display: flex; flex: 1; padding: 20pt 30pt; gap: 20pt;
+}
+.section {
+  flex: 1; display: flex; flex-direction: column;
+}
+.section-title {
+  color: #1C4E80; font-size: 12pt; font-weight: bold; margin: 0 0 12pt 0;
+  padding-bottom: 8pt; border-bottom: 2pt solid #2E86AB;
+}
+.section-title.orange { border-bottom-color: #F18F01; }
+.section-title.green { border-bottom-color: #38A169; }
+.card {
+  background: #FFFFFF; border-radius: 6pt; padding: 14pt; margin-bottom: 10pt;
+  border-left: 3pt solid #2E86AB;
+}
+.card.orange { border-left-color: #F18F01; }
+.card.green { border-left-color: #38A169; }
+.card-title {
+  color: #2D3748; font-size: 11pt; font-weight: bold; margin: 0 0 6pt 0;
+}
+.card-text {
+  color: #4A5568; font-size: 9pt; line-height: 1.5; margin: 0;
+}
+.highlight-box {
+  background: #E8F4FD; border-radius: 4pt; padding: 10pt; margin-top: 8pt;
+}
+.highlight-box.orange { background: #FEF3E2; }
+.highlight-box.green { background: #E6F6EC; }
+.highlight-text {
+  color: #2E86AB; font-size: 9pt; margin: 0;
+}
+.highlight-text.orange { color: #C05621; }
+.highlight-text.green { color: #276749; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 class="header-title">基础功能迭代</h1>
+  <p class="header-sub">增强趣味性与管理效能</p>
+</div>
+<div class="content">
+  <div class="section">
+    <p class="section-title">趣味性与参与感提升</p>
+    <div class="card">
+      <p class="card-title">游戏化激励体系</p>
+      <p class="card-text">通过游戏化元素、多维勋章获取、多维排行榜等方式，激发学员竞争意识与学习热情。</p>
+      <div class="highlight-box">
+        <p class="highlight-text">让学习变得有趣，让成长可见</p>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <p class="section-title orange">管理提效</p>
+    <div class="card orange">
+      <p class="card-title">AI 主观题阅卷</p>
+      <p class="card-text">"AI初评+人工复核"模式，大幅降低批改时间成本。</p>
+    </div>
+    <div class="card orange">
+      <p class="card-title">AI 数据智能分析</p>
+      <p class="card-text">报表问答化，支持对结果数据展开AI问答，快速获取洞察。</p>
+    </div>
+  </div>
+  <div class="section">
+    <p class="section-title green">基础体验补齐</p>
+    <div class="card green">
+      <p class="card-title">标签体系权限管理</p>
+      <p class="card-text">建立多级标签树，解决命名混乱及管理权责不清的问题。</p>
+    </div>
+    <div class="card green">
+      <p class="card-title">考试功能富文本优化</p>
+      <p class="card-text">题干、选项、解析支持图文穿插，提升出题灵活性。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

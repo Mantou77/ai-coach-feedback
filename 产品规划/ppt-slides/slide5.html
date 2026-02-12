@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F5F7FA; font-family: Arial, sans-serif;
+  display: flex; flex-direction: column;
+}
+.header {
+  background: #1C4E80; padding: 16pt 40pt; margin: 0;
+}
+.header-title {
+  color: #FFFFFF; font-size: 22pt; font-weight: bold; margin: 0;
+}
+.header-sub {
+  color: #A8D0E6; font-size: 12pt; margin: 4pt 0 0 0;
+}
+.content {
+  display: flex; flex-direction: column; flex: 1; padding: 20pt 30pt;
+}
+.flow-container {
+  display: flex; align-items: center; justify-content: center; gap: 12pt; margin-bottom: 16pt;
+}
+.flow-item {
+  background: #FFFFFF; border-radius: 8pt; padding: 12pt 16pt;
+  text-align: center; border-bottom: 3pt solid #2E86AB;
+  min-width: 100pt;
+}
+.flow-item.orange { border-bottom-color: #F18F01; }
+.flow-item.green { border-bottom-color: #38A169; }
+.flow-item.purple { border-bottom-color: #805AD5; }
+.flow-title {
+  color: #1C4E80; font-size: 11pt; font-weight: bold; margin: 0;
+}
+.flow-arrow {
+  color: #CBD5E0; font-size: 18pt; margin: 0;
+}
+.details-grid {
+  display: flex; gap: 12pt; flex: 1;
+}
+.detail-card {
+  flex: 1; background: #FFFFFF; border-radius: 6pt; padding: 14pt;
+  border-top: 3pt solid #2E86AB;
+}
+.detail-card.orange { border-top-color: #F18F01; }
+.detail-card.green { border-top-color: #38A169; }
+.detail-card.purple { border-top-color: #805AD5; }
+.detail-title {
+  color: #1C4E80; font-size: 11pt; font-weight: bold; margin: 0 0 8pt 0;
+}
+.detail-title.orange { color: #C05621; }
+.detail-title.green { color: #276749; }
+.detail-title.purple { color: #553C9A; }
+.detail-text {
+  color: #4A5568; font-size: 9pt; line-height: 1.5; margin: 0 0 6pt 0;
+}
+.priority-tag {
+  display: inline-block; background: #E53E3E; color: #FFFFFF;
+  font-size: 7pt; padding: 2pt 5pt; border-radius: 2pt; margin-left: 4pt;
+}
+.priority-tag.p1 { background: #DD6B20; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 class="header-title">AI 产品矩阵</h1>
+  <p class="header-sub">智能化赋能全链路</p>
+</div>
+<div class="content">
+  <div class="flow-container">
+    <div class="flow-item">
+      <p class="flow-title">数据流</p>
+    </div>
+    <p class="flow-arrow">→</p>
+    <div class="flow-item orange">
+      <p class="flow-title">AI 萃取</p>
+    </div>
+    <p class="flow-arrow">→</p>
+    <div class="flow-item green">
+      <p class="flow-title">能力诊断</p>
+    </div>
+    <p class="flow-arrow">→</p>
+    <div class="flow-item purple">
+      <p class="flow-title">智能推荐</p>
+    </div>
+    <p class="flow-arrow">→</p>
+    <div class="flow-item">
+      <p class="flow-title">训练提升</p>
+    </div>
+  </div>
+  <div class="details-grid">
+    <div class="detail-card orange">
+      <p class="detail-title orange">AI 萃取 <span class="priority-tag">P0</span></p>
+      <p class="detail-text">自动从陪练与录音中沉淀"金牌话术"，反哺业务资产库。</p>
+    </div>
+    <div class="detail-card green">
+      <p class="detail-title green">能力诊断 <span class="priority-tag">P0</span></p>
+      <p class="detail-text">基于多维实战数据，实现学员/团队能力精准画像与成长趋势追踪。</p>
+    </div>
+    <div class="detail-card purple">
+      <p class="detail-title purple">智能推荐/教练 <span class="priority-tag">P0</span></p>
+      <p class="detail-text">基于能力缺陷推送资源，一键生成学习计划，辅助学员自主成长。</p>
+    </div>
+    <div class="detail-card">
+      <p class="detail-title">AI 助手 <span class="priority-tag">P0</span></p>
+      <p class="detail-text">通过RAG双引擎优化，让平台海量课程知识"随问随答"。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
