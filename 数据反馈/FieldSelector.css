@@ -1,0 +1,213 @@
+/* 显示字段选择器容器 */
+.field-selector {
+  position: relative;
+  display: inline-block;
+}
+
+/* 显示字段按钮 */
+.field-selector-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #262626;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.field-selector-btn:hover {
+  border-color: #1890ff;
+  color: #1890ff;
+}
+
+.field-selector-btn.active {
+  border-color: #1890ff;
+  color: #1890ff;
+}
+
+.field-selector-btn .icon {
+  font-size: 14px;
+}
+
+.field-selector-btn .arrow {
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.field-selector-btn.active .arrow {
+  transform: rotate(180deg);
+}
+
+/* 下拉面板 */
+.field-dropdown {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 220px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 480px;
+  overflow-y: auto;
+  animation: dropdownSlideIn 0.2s ease;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 下拉面板头部 */
+.field-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+.field-dropdown-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #262626;
+}
+
+.field-dropdown-reset {
+  font-size: 12px;
+  color: #1890ff;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.field-dropdown-reset:hover {
+  background: #e6f7ff;
+}
+
+/* 字段分组 */
+.field-group {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.field-group:last-child {
+  border-bottom: none;
+}
+
+.field-group-title {
+  font-size: 12px;
+  color: #8c8c8c;
+  padding: 4px 16px 8px;
+  font-weight: 500;
+}
+
+/* 字段选项 */
+.field-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #595959;
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.field-option:hover {
+  background: #f5f5f5;
+}
+
+.field-option input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #1890ff;
+  flex-shrink: 0;
+}
+
+.field-option span {
+  flex: 1;
+}
+
+/* 默认字段标记 */
+.default-tag {
+  font-size: 10px;
+  color: #1890ff;
+  background: #e6f7ff;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-left: auto;
+  flex: none !important;
+}
+
+/* 遮罩层 */
+.field-dropdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .field-dropdown {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 16px 16px 0 0;
+    animation: dropdownSlideUp 0.3s ease;
+  }
+
+  @keyframes dropdownSlideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* 滚动条样式 */
+.field-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.field-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.field-dropdown::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.field-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}

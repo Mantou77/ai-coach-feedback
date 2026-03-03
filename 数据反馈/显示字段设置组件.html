@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>显示字段设置组件</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            padding: 40px;
+        }
+
+        /* 显示字段选择器容器 */
+        .field-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* 显示字段按钮 */
+        .field-selector-btn {
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background: #fff;
+            color: #262626;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .field-selector-btn:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        .field-selector-btn.active {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        /* 按钮图标 */
+        .field-selector-btn .icon {
+            font-size: 14px;
+        }
+
+        .field-selector-btn .arrow {
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .field-selector-btn.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* 下拉面板 */
+        .field-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 220px;
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 1000;
+            max-height: 480px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .field-dropdown.show {
+            display: block;
+        }
+
+        /* 下拉面板头部 */
+        .field-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 1;
+        }
+
+        .field-dropdown-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #262626;
+        }
+
+        .field-dropdown-reset {
+            font-size: 12px;
+            color: #1890ff;
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .field-dropdown-reset:hover {
+            background: #e6f7ff;
+        }
+
+        /* 字段分组 */
+        .field-group {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .field-group:last-child {
+            border-bottom: none;
+        }
+
+        .field-group-title {
+            font-size: 12px;
+            color: #8c8c8c;
+            padding: 4px 16px 8px;
+            font-weight: 500;
+        }
+
+        /* 字段选项 */
+        .field-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #595959;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .field-option:hover {
+            background: #f5f5f5;
+        }
+
+        /* 自定义复选框 */
+        .field-option input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #1890ff;
+        }
+
+        .field-option label {
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+        }
+
+        /* 默认字段标记 */
+        .field-option .default-tag {
+            font-size: 10px;
+            color: #1890ff;
+            background: #e6f7ff;
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-left: auto;
+        }
+
+        /* 遮罩层 */
+        .field-dropdown-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+            display: none;
+        }
+
+        .field-dropdown-overlay.show {
+            display: block;
+        }
+
+        /* 页面示例布局 */
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 4px;
+            padding: 24px;
+        }
+
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .demo-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #262626;
+        }
+
+        .demo-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            height: 32px;
+            padding: 0 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .btn-primary {
+            background: #1890ff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #40a9ff;
+        }
+
+        .btn-default {
+            background: #fff;
+            color: #262626;
+            border: 1px solid #d9d9d9;
+        }
+
+        .btn-default:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        /* 表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        .data-table thead {
+            background: #fafafa;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table th {
+            font-weight: 500;
+            color: #262626;
+        }
+
+        .data-table td {
+            color: #595959;
+        }
+
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+
+        /* 标签样式 */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .tag-type {
+            background: #e6f7ff;
+            color: #1890ff;
+            border: 1px solid #91d5ff;
+        }
+
+        .tag-category {
+            background: #fff7e6;
+            color: #fa8c16;
+            border: 1px solid #ffd591;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <!-- 表格工具栏 -->
+        <div class="demo-header">
+            <div class="demo-title">共 <span style="color: #1890ff; font-weight: 500;">128</span> 条记录</div>
+            <div class="demo-actions">
+                <button class="btn btn-default">
+                    <span>导出</span>
+                </button>
+
+                <!-- 显示字段设置组件 -->
+                <div class="field-selector" id="fieldSelector">
+                    <button class="field-selector-btn" id="fieldSelectorBtn">
+                        <span class="icon">☰</span>
+                        <span>显示字段</span>
+                        <span class="arrow">▼</span>
+                    </button>
+
+                    <!-- 遮罩层 -->
+                    <div class="field-dropdown-overlay" id="fieldDropdownOverlay"></div>
+
+                    <!-- 下拉面板 -->
+                    <div class="field-dropdown" id="fieldDropdown">
+                        <div class="field-dropdown-header">
+                            <span class="field-dropdown-title">显示字段</span>
+                            <span class="field-dropdown-reset" id="fieldResetBtn">重置</span>
+                        </div>
+
+                        <!-- 学员信息组 -->
+                        <div class="field-group">
+                            <div class="field-group-title">学员信息</div>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="studentName" data-default="true" checked>
+                                <span>学员名称</span>
+                                <span class="default-tag">默认</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="email">
+                                <span>邮箱</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="account">
+                                <span>账号</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="mobile">
+                                <span>手机号码</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="department">
+                                <span>部门</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="employeeNo">
+                                <span>工号</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="position">
+                                <span>岗位</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="rank">
+                                <span>职级</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="tags">
+                                <span>标签</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="verifyStatus">
+                                <span>验证状态</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="jobStatus">
+                                <span>在职状态</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="assessStatus">
+                                <span>考核状态</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="personCode">
+                                <span>人员编码</span>
+                            </label>
+                        </div>
+
+                        <!-- 陪练信息组 -->
+                        <div class="field-group">
+                            <div class="field-group-title">陪练信息</div>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="sceneName" data-default="true" checked>
+                                <span>场景名称</span>
+                                <span class="default-tag">默认</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="taskType" data-default="true" checked>
+                                <span>任务类型</span>
+                                <span class="default-tag">默认</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="feedbackType" data-default="true" checked>
+                                <span>反馈类型</span>
+                                <span class="default-tag">默认</span>
+                            </label>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="aiRole">
+                                <span>AI角色</span>
+                            </label>
+                        </div>
+
+                        <!-- 时间信息组 -->
+                        <div class="field-group">
+                            <div class="field-group-title">时间信息</div>
+                            <label class="field-option">
+                                <input type="checkbox" data-field="feedbackTime" data-default="true" checked>
+                                <span>点赞时间</span>
+                                <span class="default-tag">默认</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据表格 -->
+        <table class="data-table" id="dataTable">
+            <thead>
+                <tr id="tableHeader">
+                    <!-- 表头将动态生成 -->
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- 示例数据 -->
+                <tr>
+                    <td>张三</td>
+                    <td>保险销售-异议处理</td>
+                    <td><span class="tag tag-type">情景陪练</span></td>
+                    <td>单轮对话</td>
+                    <td>2026-02-13 14:32:18</td>
+                </tr>
+                <tr>
+                    <td>李四</td>
+                    <td>开场白话术训练</td>
+                    <td><span class="tag tag-type">话术陪练</span></td>
+                    <td>综合报告</td>
+                    <td>2026-02-13 13:15:42</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // 字段配置
+        const fieldConfig = {
+            // 学员信息类
+            studentName: { label: '学员名称', group: 'student', default: true },
+            email: { label: '邮箱', group: 'student', default: false },
+            account: { label: '账号', group: 'student', default: false },
+            mobile: { label: '手机号码', group: 'student', default: false },
+            department: { label: '部门', group: 'student', default: false },
+            employeeNo: { label: '工号', group: 'student', default: false },
+            position: { label: '岗位', group: 'student', default: false },
+            rank: { label: '职级', group: 'student', default: false },
+            tags: { label: '标签', group: 'student', default: false },
+            verifyStatus: { label: '验证状态', group: 'student', default: false },
+            jobStatus: { label: '在职状态', group: 'student', default: false },
+            assessStatus: { label: '考核状态', group: 'student', default: false },
+            personCode: { label: '人员编码', group: 'student', default: false },
+
+            // 陪练信息类
+            sceneName: { label: '场景名称', group: 'coach', default: true },
+            taskType: { label: '任务类型', group: 'coach', default: true },
+            feedbackType: { label: '反馈类型', group: 'coach', default: true },
+            aiRole: { label: 'AI角色', group: 'coach', default: false },
+
+            // 时间信息类
+            feedbackTime: { label: '点赞时间', group: 'time', default: true }
+        };
+
+        // 存储用户选择的字段（从localStorage读取或默认）
+        let selectedFields = JSON.parse(localStorage.getItem('feedbackListFields')) || getDefaultFields();
+
+        // 获取默认字段
+        function getDefaultFields() {
+            return Object.keys(fieldConfig).filter(key => fieldConfig[key].default);
+        }
+
+        // DOM元素
+        const fieldSelector = document.getElementById('fieldSelector');
+        const fieldSelectorBtn = document.getElementById('fieldSelectorBtn');
+        const fieldDropdown = document.getElementById('fieldDropdown');
+        const fieldDropdownOverlay = document.getElementById('fieldDropdownOverlay');
+        const fieldResetBtn = document.getElementById('fieldResetBtn');
+        const checkboxes = fieldDropdown.querySelectorAll('input[type="checkbox"]');
+        const tableHeader = document.getElementById('tableHeader');
+
+        // 初始化
+        function init() {
+            // 恢复用户选择
+            checkboxes.forEach(checkbox => {
+                const field = checkbox.dataset.field;
+                checkbox.checked = selectedFields.includes(field);
+            });
+
+            // 渲染表头
+            renderTableHeader();
+
+            // 绑定事件
+            bindEvents();
+        }
+
+        // 绑定事件
+        function bindEvents() {
+            // 点击按钮展开/收起下拉面板
+            fieldSelectorBtn.addEventListener('click', toggleDropdown);
+
+            // 点击遮罩层关闭
+            fieldDropdownOverlay.addEventListener('click', closeDropdown);
+
+            // 点击重置按钮
+            fieldResetBtn.addEventListener('click', resetFields);
+
+            // 复选框变化
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', handleFieldChange);
+            });
+
+            // 点击选项行切换复选框
+            document.querySelectorAll('.field-option').forEach(option => {
+                option.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'INPUT') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        handleFieldChange({ target: checkbox });
+                    }
+                });
+            });
+        }
+
+        // 切换下拉面板
+        function toggleDropdown() {
+            const isOpen = fieldDropdown.classList.contains('show');
+            if (isOpen) {
+                closeDropdown();
+            } else {
+                openDropdown();
+            }
+        }
+
+        // 打开下拉面板
+        function openDropdown() {
+            fieldDropdown.classList.add('show');
+            fieldDropdownOverlay.classList.add('show');
+            fieldSelectorBtn.classList.add('active');
+        }
+
+        // 关闭下拉面板
+        function closeDropdown() {
+            fieldDropdown.classList.remove('show');
+            fieldDropdownOverlay.classList.remove('show');
+            fieldSelectorBtn.classList.remove('active');
+        }
+
+        // 字段变化处理
+        function handleFieldChange(e) {
+            const field = e.target.dataset.field;
+            const isChecked = e.target.checked;
+
+            if (isChecked) {
+                if (!selectedFields.includes(field)) {
+                    selectedFields.push(field);
+                }
+            } else {
+                selectedFields = selectedFields.filter(f => f !== field);
+            }
+
+            // 保存到localStorage
+            localStorage.setItem('feedbackListFields', JSON.stringify(selectedFields));
+
+            // 重新渲染表头
+            renderTableHeader();
+        }
+
+        // 重置字段
+        function resetFields() {
+            selectedFields = getDefaultFields();
+            localStorage.setItem('feedbackListFields', JSON.stringify(selectedFields));
+
+            // 更新复选框状态
+            checkboxes.forEach(checkbox => {
+                const field = checkbox.dataset.field;
+                checkbox.checked = selectedFields.includes(field);
+            });
+
+            // 重新渲染表头
+            renderTableHeader();
+        }
+
+        // 渲染表头
+        function renderTableHeader() {
+            let html = '';
+
+            // 按分组顺序渲染
+            const groups = ['student', 'coach', 'time'];
+            const groupOrder = {};
+
+            selectedFields.forEach(field => {
+                const config = fieldConfig[field];
+                if (config) {
+                    if (!groupOrder[config.group]) {
+                        groupOrder[config.group] = [];
+                    }
+                    groupOrder[config.group].push({ field, label: config.label });
+                }
+            });
+
+            // 按分组顺序输出
+            groups.forEach(group => {
+                if (groupOrder[group]) {
+                    groupOrder[group].forEach(item => {
+                        html += `<th>${item.label}</th>`;
+                    });
+                }
+            });
+
+            // 操作列固定显示
+            html += '<th>操作</th>';
+
+            tableHeader.innerHTML = html;
+        }
+
+        // 初始化
+        init();
+    </script>
+</body>
+</html>
